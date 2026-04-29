@@ -1,30 +1,342 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
-	<meta charset="UTF-8">
-	<title>QRcode tool</title>
-	<link rel="stylesheet" href="css/option.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QRcode tool - 设置</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-	<div class="mlay">
-		<div class="mlay-body">
-			<div class="box">
-				<div class="qrcode-bg" id="qrcode-bg"></div>
-				<textarea placeholder="在这输入文本..." class="text control" id="text"></textarea>
-				<button class="btn info" id="exe"><img src="images/icon16.png" class="icon">生成二维码</button>
-			</div>
-			<div class="footer">
-				<p class="copyright">
-					make by <a href="https://github.com/mengdu" target="_blank">@lanyue</a> 
-					<a href="https://github.com/mengdu/QRcode-tool" target="_blank">Github</a>
-				</p>
-			</div>
-		</div>
-	</div>
-	<script src="js/qrcode.js" type="text/javascript"></script>
-	<script type="text/javascript" src="js/options.js"></script>
-	
+<body class="theme-light">
+    <div class="options-container">
+        <header class="options-header">
+            <div class="options-header-content">
+                <div class="options-logo">
+                    <img src="images/icon32.png" alt="QRcode tool">
+                    <div class="options-logo-info">
+                        <h1>QRcode 工具</h1>
+                        <p>二维码生成与识别</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="themeToggle" title="切换主题">
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
 
+        <main class="options-main">
+            <nav class="options-tabs">
+                <button class="tab-btn active" data-tab="generate">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    生成二维码
+                </button>
+                <button class="tab-btn" data-tab="scan">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    扫码解析
+                </button>
+                <button class="tab-btn" data-tab="history">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12,6 12,12 16,14"></polyline>
+                    </svg>
+                    历史记录
+                </button>
+                <button class="tab-btn" data-tab="settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                    设置
+                </button>
+            </nav>
 
+            <div id="tab-generate" class="tab-content active">
+                <div class="generate-section">
+                    <div class="generate-form">
+                        <div class="form-group">
+                            <label class="form-label">输入内容</label>
+                            <p class="form-hint">支持网址、文本、电话号码、WiFi 配置等</p>
+                            <textarea id="qrText" class="form-textarea" placeholder="请输入要生成二维码的内容..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">快捷输入</label>
+                            <div class="quick-actions">
+                                <button class="quick-action" data-text="https://">网址</button>
+                                <button class="quick-action" data-text="tel:">电话</button>
+                                <button class="quick-action" data-text="mailto:">邮箱</button>
+                                <button class="quick-action" data-text="WIFI:S:;T:;P:;;">WiFi</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="color-settings">
+                                <div class="color-settings-header">
+                                    <h3>配色设置</h3>
+                                    <button type="button" class="reset-colors-btn" id="resetColors">重置</button>
+                                </div>
+                                <div class="color-inputs">
+                                    <div class="color-input-group">
+                                        <div class="color-input-wrapper">
+                                            <input type="color" id="fgColor" value="#000000">
+                                        </div>
+                                        <div class="color-info">
+                                            <label>前景色</label>
+                                            <span class="color-hex" id="fgColorHex">#000000</span>
+                                        </div>
+                                    </div>
+                                    <div class="color-input-group">
+                                        <div class="color-input-wrapper">
+                                            <input type="color" id="bgColor" value="#ffffff">
+                                        </div>
+                                        <div class="color-info">
+                                            <label>背景色</label>
+                                            <span class="color-hex" id="bgColorHex">#ffffff</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">二维码尺寸</label>
+                            <div class="size-slider-container">
+                                <input type="range" id="optionsSizeSlider" min="128" max="512" value="320" step="32">
+                                <span class="size-value" id="optionsSizeValue">320px</span>
+                            </div>
+                        </div>
+
+                        <div class="generate-btn-group">
+                            <button class="generate-btn" id="generateBtn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="7" height="7"></rect>
+                                    <rect x="14" y="3" width="7" height="7"></rect>
+                                    <rect x="14" y="14" width="7" height="7"></rect>
+                                    <rect x="3" y="14" width="7" height="7"></rect>
+                                </svg>
+                                生成二维码
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="qrcode-preview-section">
+                        <div class="preview-card">
+                            <div class="preview-header">
+                                <h3>预览</h3>
+                            </div>
+                            <div class="preview-qrcode" id="optionsQrcodeContainer">
+                                <div class="qrcode-placeholder">
+                                    <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <rect x="3" y="3" width="7" height="7"></rect>
+                                        <rect x="14" y="3" width="7" height="7"></rect>
+                                        <rect x="14" y="14" width="7" height="7"></rect>
+                                        <rect x="3" y="14" width="7" height="7"></rect>
+                                    </svg>
+                                    <span class="placeholder-text">输入内容后点击生成</span>
+                                </div>
+                            </div>
+                            <div class="preview-actions">
+                                <button class="preview-action-btn" id="optionsCopyBtn" disabled>
+                                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                    </svg>
+                                    复制
+                                </button>
+                                <button class="preview-action-btn primary" id="optionsDownloadBtn" disabled>
+                                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="7 10 12 15 17 10"></polyline>
+                                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                                    </svg>
+                                    下载
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-scan" class="tab-content">
+                <div class="scan-section">
+                    <div class="scan-card">
+                        <div class="scan-header">
+                            <h2>图片扫码解析</h2>
+                            <p>上传包含二维码的图片，自动识别并解析内容</p>
+                        </div>
+
+                        <div class="upload-zone" id="uploadZone">
+                            <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <p class="upload-text">点击或拖拽图片到此处</p>
+                            <p class="upload-hint">支持 JPG、PNG、GIF 格式</p>
+                            <input type="file" id="fileInput" accept="image/*">
+                        </div>
+
+                        <div class="scan-preview" id="scanPreview">
+                            <div class="scan-preview-content">
+                                <div class="scan-preview-image">
+                                    <img id="previewImage" src="" alt="预览图片">
+                                </div>
+                                <div class="scan-result">
+                                    <div class="scan-result-header">
+                                        <svg class="scan-success-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                        </svg>
+                                        <h3>识别成功</h3>
+                                    </div>
+                                    <div class="scan-result-content">
+                                        <p class="result-label">解析内容：</p>
+                                        <p class="result-value" id="scanResult">-</p>
+                                    </div>
+                                    <div class="scan-result-actions">
+                                        <button class="copy-result-btn" id="copyScanResult">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                            </svg>
+                                            复制内容
+                                        </button>
+                                        <button class="generate-from-result-btn" id="generateFromResult">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <rect x="3" y="3" width="7" height="7"></rect>
+                                                <rect x="14" y="3" width="7" height="7"></rect>
+                                                <rect x="14" y="14" width="7" height="7"></rect>
+                                                <rect x="3" y="14" width="7" height="7"></rect>
+                                            </svg>
+                                            重新生成
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="scan-error" id="scanError">
+                            <svg class="scan-error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="15" y1="9" x2="9" y2="15"></line>
+                                <line x1="9" y1="9" x2="15" y2="15"></line>
+                            </svg>
+                            <p class="scan-error-text" id="scanErrorText">未能识别二维码，请尝试其他图片</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-history" class="tab-content">
+                <div class="history-section">
+                    <div class="history-header">
+                        <h2>生成历史</h2>
+                        <button class="clear-history-btn" id="clearHistory">清空历史</button>
+                    </div>
+
+                    <div class="history-empty" id="historyEmpty">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12,6 12,12 16,14"></polyline>
+                        </svg>
+                        <p>暂无生成历史</p>
+                    </div>
+
+                    <div class="history-list" id="historyList">
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-settings" class="tab-content">
+                <div class="settings-section">
+                    <div class="settings-card">
+                        <h3>外观设置</h3>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label>深色模式</label>
+                                <p class="setting-desc">切换深色/浅色主题</p>
+                            </div>
+                            <div class="setting-toggle" id="darkModeToggle"></div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label>跟随系统主题</label>
+                                <p class="setting-desc">自动匹配操作系统主题</p>
+                            </div>
+                            <div class="setting-toggle" id="systemThemeToggle"></div>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>默认设置</h3>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label>默认二维码尺寸</label>
+                                <p class="setting-desc">设置默认生成的二维码大小</p>
+                            </div>
+                            <select style="padding: 8px 12px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); cursor: pointer;">
+                                <option value="128">128px</option>
+                                <option value="192">192px</option>
+                                <option value="256" selected>256px</option>
+                                <option value="320">320px</option>
+                                <option value="384">384px</option>
+                                <option value="512">512px</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label>保存生成历史</label>
+                                <p class="setting-desc">自动保存生成的二维码记录</p>
+                            </div>
+                            <div class="setting-toggle active" id="saveHistoryToggle"></div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label>最大历史数量</label>
+                                <p class="setting-desc">最多保存的历史记录条数</p>
+                            </div>
+                            <select style="padding: 8px 12px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); cursor: pointer;">
+                                <option value="10">10 条</option>
+                                <option value="20">20 条</option>
+                                <option value="50" selected>50 条</option>
+                                <option value="100">100 条</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-footer">
+                        <p>QRcode tool v2.0 | <a href="https://github.com/mengdu/QRcode-tool" target="_blank">GitHub</a></p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/jsQR.min.js"></script>
+    <script src="js/qrcode.js"></script>
+    <script src="js/options.js"></script>
 </body>
 </html>

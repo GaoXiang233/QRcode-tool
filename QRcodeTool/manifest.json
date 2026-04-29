@@ -1,21 +1,35 @@
-{   
-    "manifest_version": 2,
+{
+    "manifest_version": 3,
     "name": "QRcode tool",
-    "version": "1.0",
-    "description": "一个简洁的二维码生成工具，简单实用，小巧玲珑。",
+    "version": "2.0",
+    "description": "一个简洁现代化的二维码生成与识别工具，支持生成、解析、自定义配色、历史记录等功能。",
     "icons": {
         "16": "images/icon16.png",
+        "32": "images/icon32.png",
         "48": "images/icon128.png",
         "128": "images/icon128.png"
     },
-    "options_page": "options.html",//配置项页面
-    "browser_action": {
+    "action": {
         "default_popup": "popup.html",
-        "default_titlec": "QRcode tool",
+        "default_title": "QRcode tool",
         "default_icon": {
-            "16": "images/icon16.png"
+            "16": "images/icon16.png",
+            "32": "images/icon32.png",
+            "48": "images/icon128.png"
         }
     },
-    //权限声明
-    "permissions":["tabs"]
+    "options_page": "options.html",
+    "background": {
+        "service_worker": "js/background.js"
+    },
+    "permissions": [
+        "tabs",
+        "activeTab",
+        "contextMenus",
+        "storage",
+        "scripting"
+    ],
+    "host_permissions": [
+        "<all_urls>"
+    ]
 }
