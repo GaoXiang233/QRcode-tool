@@ -335,8 +335,113 @@
 
     <div class="toast" id="toast"></div>
 
-    <script src="js/jsQR.min.js"></script>
-    <script src="js/qrcode.js"></script>
-    <script src="js/options.js"></script>
+    <div id="debugPanel" style="display: none; position: fixed; bottom: 0; left: 0; right: 0; max-height: 300px; overflow-y: auto; background: var(--bg-secondary); border-top: 1px solid var(--border-color); padding: 10px; font-family: monospace; font-size: 12px; z-index: 10000;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <strong style="color: var(--text-primary);">调试面板</strong>
+            <button onclick="document.getElementById('debugPanel').style.display='none'" style="background: var(--danger-color); color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;">关闭</button>
+        </div>
+        <div id="debugContent" style="color: var(--text-secondary);"></div>
+    </div>
+
+    <script>
+        window.DEBUG_LOGS = [];
+        window.ERRORS = [];
+
+        function debugLog(message, type = 'info') {
+            const timestamp = new Date().toISOString();
+            const log = { timestamp, type, message };
+            window.DEBUG_LOGS.push(log);
+            
+            const debugContent = document.getElementById('debugContent');
+            if (debugContent) {
+                const color = type === 'error' ? '#ff4d4f' : type === 'warning' ? '#faad14' : '#52c41a';
+                debugContent.innerHTML += `<div style="margin: 4px 0; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <span style="color: #8c8c8c;">[${timestamp}]</span>
+                    <span style="color: ${color}; font-weight: bold;">[${type.toUpperCase()}]</span>
+                    <span>${typeof message === 'object' ? JSON.stringify(message, null, 2) : message}</span>
+                </div>`;
+            }
+            
+            if (type === 'error') {
+                window.ERRORS.push({ message, timestamp });
+                console.error('[DEBUG]', message);
+            } else if (type === 'warning') {
+                console.warn('[DEBUG]', message);
+            } else {
+                console.log('[DEBUG]', message);
+            }
+        }
+
+        window.onerror = function(message, source, lineno, colno, error) {
+            debugLog(`全局错误: ${message} (${source}:${lineno}:${colno})`, 'error');
+            if (error && error.stack) {
+                debugLog(`错误堆栈: ${error.stack}`, 'error');
+            }
+            return false;
+        };
+
+        window.addEventListener('unhandledrejection', function(event) {
+            debugLog(`未处理的 Promise 拒绝: ${event.reason}`, 'error');
+            if (event.reason && event.reason.stack) {
+                debugLog(`Promise 拒绝堆栈: ${event.reason.stack}`, 'error');
+            }
+        });
+
+        debugLog('options.html 开始加载', 'info');
+
+        function loadScript(url, callback) {
+            const script = document.createElement('script');
+            script.src = url;
+            script.onload = function() {
+                debugLog(`脚本加载成功: ${url}`, 'info');
+                if (callback) callback(null);
+            };
+            script.onerror = function() {
+                const errorMsg = `脚本加载失败: ${url}`;
+                debugLog(errorMsg, 'error');
+                if (callback) callback(new Error(errorMsg));
+            };
+            document.head.appendChild(script);
+        }
+
+        function checkDependencies() {
+            const missing = [];
+            if (typeof QRCode === 'undefined') missing.push('QRCode.js');
+            if (typeof jsQR === 'undefined') missing.push('jsQR');
+            return missing;
+        }
+
+        function showDebugPanel() {
+            document.getElementById('debugPanel').style.display = 'block';
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"
+        onload="debugLog('jsQR CDN 加载成功', 'info'); window.jsQRLoaded = true;"
+        onerror="debugLog('jsQR CDN 加载失败，尝试备用方案...', 'warning');">
+    </script>
+
+    <script src="js/qrcode.js"
+        onload="debugLog('QRCode.js 本地加载成功', 'info'); window.qrcodeLoaded = true;"
+        onerror="debugLog('QRCode.js 本地加载失败!', 'error');">
+    </script>
+
+    <script src="js/options.js"
+        onload="debugLog('options.js 本地加载成功', 'info');"
+        onerror="debugLog('options.js 本地加载失败!', 'error');">
+    </script>
+
+    <script>
+        setTimeout(function() {
+            const missing = checkDependencies();
+            if (missing.length > 0) {
+                debugLog(`关键依赖缺失: ${missing.join(', ')}`, 'error');
+                showDebugPanel();
+                showToast(`错误: 缺少必要组件 ${missing.join(', ')}，请刷新重试`, 'error');
+            } else {
+                debugLog('所有依赖加载完成，准备初始化', 'info');
+            }
+        }, 2000);
+    </script>
 </body>
 </html>
